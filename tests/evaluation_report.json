@@ -2,13 +2,13 @@
   "total_test_cases": 14,
   "routing_accuracy_percent": 100.0,
   "cache_hit_count": 2,
-  "cache_hit_avg_latency_sec": 0.022,
-  "average_latency_sec": 5.639,
-  "average_input_tokens_per_query": 1537.4,
-  "average_output_tokens_per_query": 292.7,
+  "cache_hit_avg_latency_sec": 0.043,
+  "average_latency_sec": 5.863,
+  "average_input_tokens_per_query": 1528.4,
+  "average_output_tokens_per_query": 294.9,
   "finops_simulation_6000_queries_per_month": {
-    "estimated_monthly_cost_usd": 1.2187,
-    "estimated_monthly_cost_idr": 19499.0,
+    "estimated_monthly_cost_usd": 1.2186,
+    "estimated_monthly_cost_idr": 19498.0,
     "infrastructure_hosting_note": "Qdrant & Streamlit berjalan lokal via Docker (Rp 0 biaya cloud vector DB)"
   },
   "detailed_results": [
@@ -21,17 +21,17 @@
       "routing_passed": true,
       "is_escalated": false,
       "is_cache_hit": false,
-      "latency_sec": 6.113,
+      "latency_sec": 8.255,
       "input_tokens": 1906,
-      "output_tokens": 266,
+      "output_tokens": 277,
       "cited_sources": [
-        "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Ketentuan akademik untuk mendaftar sidang (SKS dan mata kuliah))",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 12)",
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 42)",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 43)",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 41)"
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 41)",
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 12)",
+        "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Ketentuan akademik untuk mendaftar sidang (SKS dan mata kuliah))",
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 43)"
       ],
-      "full_answer": "Berdasarkan **Pedoman Akademik 2026 (Pasal 12)**, batas maksimal SKS yang dapat diambil oleh mahasiswa pada setiap semester ditentukan berdasarkan Indeks Prestasi Semester (IPS) sebelumnya dengan rincian sebagai berikut:\n\n* **Program Diploma dan Sarjana / Sarjana Terapan:**\n  * IPS $\\le$ 3,00: Maksimal **20 SKS**.\n  * IPS > 3,00: Maksimal **24 SKS**.\n\n* **Program Magister / Magister Terapan dan Doktor / Doktor Terapan:**\n  * IPS $\\le$ 3,50: Maksimal **15 SKS**.\n  * IPS > 3,50: Maksimal **18 SKS**.\n\n* **Ketentuan Tambahan:**\n  * Semester 1 dan 2 untuk program Diploma, Sarjana, dan Sarjana Terapan maksimal **20 SKS**.\n  * Semester 1 untuk program Magister dan Doktor (serta terapan) maksimal **15 SKS**.\n  * Semester antara maksimal **9 SKS**.\n\n---\n*Sumber rujukan: Pedoman Akademik 2026, Pasal 12 (Beban Belajar dan Masa Studi).*"
+      "full_answer": "Berikut adalah ketentuan mengenai batas maksimal SKS yang dapat diambil oleh mahasiswa berdasarkan Indeks Prestasi Semester (IPS):\n\n*   **Program Diploma dan Sarjana/Sarjana Terapan:**\n    *   IPS $\\le$ 3,00: Maksimal **20 SKS**\n    *   IPS > 3,00: Maksimal **24 SKS**\n    *(Sumber: Pedoman Akademik 2026, Pasal 12)*\n\n*   **Program Magister/Magister Terapan dan Doktor/Doktor Terapan:**\n    *   IPS $\\le$ 3,50: Maksimal **15 SKS**\n    *   IPS > 3,50: Maksimal **18 SKS**\n    *(Sumber: Pedoman Akademik 2026, Pasal 12)*\n\n*   **Ketentuan Khusus:**\n    *   Semester 1 dan 2 untuk program Diploma, Sarjana, dan Sarjana Terapan maksimal **20 SKS**.\n    *   Semester 1 untuk program Magister dan Doktor (serta terapan) maksimal **15 SKS**.\n    *   Semester antara maksimal **9 SKS**.\n    *(Sumber: Pedoman Akademik 2026, Pasal 12)*"
     },
     {
       "id": "TC-02",
@@ -42,17 +42,17 @@
       "routing_passed": true,
       "is_escalated": false,
       "is_cache_hit": false,
-      "latency_sec": 8.678,
+      "latency_sec": 9.388,
       "input_tokens": 1693,
-      "output_tokens": 263,
+      "output_tokens": 278,
       "cited_sources": [
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 49)",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 41)",
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 53)",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 58)",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 57)"
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 41)",
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 49)",
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 57)",
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 58)"
       ],
-      "full_answer": "Berdasarkan regulasi akademik yang berlaku, berikut adalah konsekuensi dan ketentuan bagi mahasiswa yang mangkir (tidak registrasi/nonaktif) pada semester berjalan:\n\n*   **Status Nonaktif:** Mahasiswa yang tidak melakukan registrasi dikategorikan sebagai mahasiswa nonaktif (mangkir) dan tidak diperbolehkan mengikuti kegiatan akademik maupun kemahasiswaan pada semester tersebut (*Pedoman Akademik 2026, Pasal 57*).\n*   **Denda Mangkir:** Jika ingin mengaktifkan kembali status kuliahnya, mahasiswa dikenakan denda nonaktif (mangkir) sebesar **100% dari tarif BPP** pada semester nonaktif tersebut, di luar pembayaran BPP untuk semester yang akan diikuti (*Pedoman Akademik 2026, Pasal 57*).\n*   **Risiko Pemutusan Studi (Putus Studi):** Jika mahasiswa tidak mengajukan permohonan hingga batas Perubahan Rencana Studi (PRS) semester berikutnya—sehingga tercatat tidak registrasi selama **2 semester berturut-turut**—maka mahasiswa tersebut akan dianggap mengundurkan diri dan dapat dikenakan keputusan pemutusan studi (*Pedoman Akademik 2026, Pasal 57 & Pasal 58*)."
+      "full_answer": "Berikut adalah ketentuan mengenai konsekuensi dan denda jika mahasiswa mangkir atau tidak melakukan registrasi (nonaktif) berdasarkan regulasi akademik:\n\n* **Status Nonaktif:** Mahasiswa yang tidak melakukan registrasi dikategorikan sebagai mahasiswa nonaktif (mangkir) dan tidak boleh mengikuti kegiatan akademik maupun kemahasiswaan pada semester tersebut [Pedoman Akademik 2026.md, Pasal 57].\n* **Denda Nonaktif (Mangkir):** Mahasiswa yang ingin aktif kembali dikenakan denda nonaktif sebesar **100% tarif BPP** pada semester nonaktif tersebut, di luar pembayaran BPP untuk semester yang akan diikuti [Pedoman Akademik 2026.md, Pasal 57].\n* **Risiko Pemutusan Studi:** Jika mahasiswa tidak mengajukan permohonan aktif kembali hingga batas Perubahan Rencana Studi (PRS) semester berikutnya, sehingga tercatat tidak registrasi selama **2 semester berturut-turut**, maka mahasiswa tersebut akan dianggap mengundurkan diri dan dapat dikenakan keputusan putus studi (berhenti) oleh Rektor [Pedoman Akademik 2026.md, Pasal 57 dan Pasal 58].\n\n*Sitasi: Pedoman Akademik 2026.md (Pasal 57 dan Pasal 58).*"
     },
     {
       "id": "TC-03",
@@ -63,17 +63,17 @@
       "routing_passed": true,
       "is_escalated": false,
       "is_cache_hit": false,
-      "latency_sec": 3.601,
+      "latency_sec": 4.167,
       "input_tokens": 1825,
-      "output_tokens": 95,
+      "output_tokens": 112,
       "cited_sources": [
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 49)",
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 57)",
         "PU persyaratan kelulusan studi dan luaran tugas akhir.md [Universitas (Seluruh Kampus)] (1. Syarat Kelulusan Studi (Diktum KESATU))",
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 59)",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 56)",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 57)"
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 56)"
       ],
-      "full_answer": "Halo! Berikut adalah informasi mengenai ketentuan biaya untuk pengajuan cuti akademik resmi:\n\n* **Besaran Biaya:** Mahasiswa yang mengajukan cuti akademik dikenakan biaya status sebesar **10% dari BPP paket** (tanpa BPP).\n* **Rujukan Dokumen:** Pedoman Akademik 2026, Pasal 56 (Cuti Akademik). \n\nJika Anda memiliki pertanyaan lebih lanjut, silakan tanyakan kembali."
+      "full_answer": "Halo! Berikut adalah informasi mengenai ketentuan biaya untuk pengajuan cuti akademik resmi berdasarkan regulasi akademik Universitas Telkom:\n\n* **Ketentuan Biaya Cuti Akademik:** Mahasiswa yang mengajukan cuti akademik resmi dikenakan **biaya status sebesar 10% dari BPP paket** (tanpa BPP).\n* **Rujukan Dokumen dan Pasal:** Pedoman Akademik 2026, Pasal 56 (Cuti Akademik).\n\nJika ada hal lain yang ingin ditanyakan, silakan sampaikan kembali."
     },
     {
       "id": "TC-04",
@@ -84,17 +84,17 @@
       "routing_passed": true,
       "is_escalated": false,
       "is_cache_hit": false,
-      "latency_sec": 6.921,
-      "input_tokens": 2116,
-      "output_tokens": 288,
+      "latency_sec": 8.161,
+      "input_tokens": 2055,
+      "output_tokens": 269,
       "cited_sources": [
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 9)",
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 42)",
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 45)",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 56)",
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 39)",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 31)"
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 56)",
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 9)"
       ],
-      "full_answer": "Berikut adalah informasi mengenai batas minimal nilai kelulusan mata kuliah dan ketentuan pengulangan mata kuliah:\n\n*   **Batas Nilai Huruf Terendah Lulus:**\n    *   Program Sarjana Tingkat 1–3: Minimal **D** (Sumber: Pedoman Akademik 2026, Pasal 39).\n    *   Program Sarjana Tingkat 4, Internalisasi Budaya dan Pembentukan Karakter, serta MKWK: Minimal **C** (Sumber: Pedoman Akademik 2026, Pasal 39).\n    *   Program Diploma, Sarjana Terapan, Magister, dan Magister Terapan: Minimal **C** (Sumber: Pedoman Akademik 2026, Pasal 39).\n    *   Program Doktor dan Doktor Terapan: Minimal **B** (Sumber: Pedoman Akademik 2026, Pasal 39).\n\n*   **Ketentuan Pengulangan Mata Kuliah:**\n    *   Nilai yang berlaku untuk mata kuliah yang diulang adalah **pengambilan terakhir** (Sumber: Pedoman Akademik 2026, Pasal 39).\n    *   Mengulang mata kuliah untuk perbaikan nilai diperbolehkan selama mahasiswa **belum lulus tingkat tersebut** (Sumber: Pedoman Akademik 2026, Pasal 39)."
+      "full_answer": "Berikut adalah informasi mengenai batas minimal nilai kelulusan mata kuliah dan ketentuan pengulangan mata kuliah berdasarkan regulasi akademik:\n\n*   **Batas Minimal Nilai Kelulusan Mata Kuliah:**\n    *   Program Sarjana Tingkat 1–3: Nilai huruf terendah lulus adalah **D**.\n    *   Program Sarjana Tingkat 4, mata kuliah Internalisasi Budaya dan Pembentukan Karakter, serta MKWK (Mata Kuliah Wajib Kurikulum): Nilai huruf terendah lulus adalah **C**.\n    *   Program Diploma 3, Sarjana Terapan, Magister, dan Magister Terapan: Nilai huruf terendah lulus adalah **C**.\n    *   Program Doktor dan Doktor Terapan: Nilai huruf terendah lulus adalah **B**.\n    *(Sumber: Pedoman Akademik 2026, Pasal 39)*\n\n*   **Ketentuan Pengulangan Mata Kuliah:**\n    *   Aturan nilai yang berlaku untuk mata kuliah yang diulang adalah **nilai pada pengambilan terakhir**.\n    *   Mahasiswa diperbolehkan mengulang mata kuliah untuk perbaikan nilai selama **belum lulus tingkat tersebut**.\n    *(Sumber: Pedoman Akademik 2026, Pasal 39)*"
     },
     {
       "id": "TC-05",
@@ -105,17 +105,17 @@
       "routing_passed": true,
       "is_escalated": false,
       "is_cache_hit": false,
-      "latency_sec": 8.239,
+      "latency_sec": 8.581,
       "input_tokens": 2150,
-      "output_tokens": 355,
+      "output_tokens": 367,
       "cited_sources": [
-        "PU persyaratan kelulusan studi dan luaran tugas akhir.md [Universitas (Seluruh Kampus)] (1. Syarat Kelulusan Studi (Diktum KESATU))",
-        "PU Pedoman TAK 2025.md [Universitas (Seluruh Kampus)] (Pasal 5)",
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 45)",
+        "PU Pedoman TAK 2025.md [Universitas (Seluruh Kampus)] (Pasal 5)",
         "PU Pedoman TAK 2025.md [Universitas (Seluruh Kampus)] (Pasal 4)",
+        "PU persyaratan kelulusan studi dan luaran tugas akhir.md [Universitas (Seluruh Kampus)] (1. Syarat Kelulusan Studi (Diktum KESATU))",
         "PU Pedoman TAK 2025.md [Universitas (Seluruh Kampus)] (Pasal 1)"
       ],
-      "full_answer": "Berdasarkan regulasi yang berlaku, berikut adalah persyaratan nilai kumulatif minimal TAK (Transkrip Aktivitas Kemahasiswaan) yang wajib dipenuhi mahasiswa sebagai syarat mengikuti yudisium atau kelulusan studi:\n\n* **Sarjana / Diploma 4:** Minimal 60 poin (Nilai Kumulatif Maksimal 120, IKK minimal 2,00).\n* **Diploma 3:** Minimal 45 poin (Nilai Kumulatif Maksimal 90, IKK minimal 2,00).\n* **Sarjana (Ekstensi):** Minimal 35 poin (Nilai Kumulatif Maksimal 70, IKK minimal 2,00).\n* **Sarjana (PJJ):** Minimal 40 poin (Nilai Kumulatif Maksimal 80, IKK minimal 2,00).\n* **Sarjana / Diploma 4 (Mahasiswa Asing):** Minimal 40 poin (Nilai Kumulatif Maksimal 80, IKK minimal 2,00).\n* **Diploma 3 (Mahasiswa Asing):** Minimal 40 poin (Nilai Kumulatif Maksimal 80, IKK minimal 2,00).\n\n**Rujukan Dokumen dan Pasal:**\n* **Pedoman Akademik 2026** (Level 1 - Regulasi Utama), Pasal 45 (Evaluasi Kelulusan Studi/Yudisium).\n* **PU Pedoman TAK 2025** (Level 2 - Regulasi Turunan), Pasal 4 (Nilai Kumulatif TAK dan IKK)."
+      "full_answer": "Berdasarkan regulasi yang berlaku, berikut adalah ketentuan mengenai poin minimal Transkrip Aktivitas Kemahasiswaan (TAK) yang wajib dipenuhi sebagai syarat kelulusan atau yudisium berdasarkan jenjang studi:\n\n*   **Sarjana / Diploma 4:** Minimal 60 poin *(Sumber: PU Pedoman TAK 2025.md, Pasal 4)*.\n*   **Diploma 3:** Minimal 45 poin *(Sumber: PU Pedoman TAK 2025.md, Pasal 4)*.\n*   **Sarjana (Ekstensi):** Minimal 35 poin *(Sumber: PU Pedoman TAK 2025.md, Pasal 4)*.\n*   **Sarjana (PJJ):** Minimal 40 poin *(Sumber: PU Pedoman TAK 2025.md, Pasal 4)*.\n*   **Sarjana / Diploma 4 (Mahasiswa Asing):** Minimal 40 poin *(Sumber: PU Pedoman TAK 2025.md, Pasal 4)*.\n*   **Diploma 3 (Mahasiswa Asing):** Minimal 40 poin *(Sumber: PU Pedoman TAK 2025.md, Pasal 4)*.\n\n**Ketentuan Tambahan:**\nMahasiswa diploma, sarjana, dan sarjana terapan wajib memenuhi skor TAK minimal tersebut serta melaksanakan seluruh kegiatan wajib sebagai syarat untuk mengikuti penilaian kelulusan sidang yudisium *(Sumber: Pedoman Akademik 2026.md, Pasal 45; PU Pedoman TAK 2025.md, Pasal 5)*.\n\nJika Anda membutuhkan informasi lebih lanjut, silakan menghubungi staf Unit Layanan Akademik."
     },
     {
       "id": "TC-06",
@@ -126,17 +126,17 @@
       "routing_passed": true,
       "is_escalated": false,
       "is_cache_hit": false,
-      "latency_sec": 10.416,
+      "latency_sec": 8.144,
       "input_tokens": 2457,
-      "output_tokens": 549,
+      "output_tokens": 547,
       "cited_sources": [
-        "PU persyaratan kelulusan studi dan luaran tugas akhir.md [Universitas (Seluruh Kampus)] (0. Informasi Dokumen (Bagian 1))",
+        "PU persyaratan kelulusan studi dan luaran tugas akhir.md [Universitas (Seluruh Kampus)] (2. Standar Umum Luaran Tugas Akhir (Lampiran A))",
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 45)",
         "03_Panduan_Pendaftaran_Yudisium.md [Kampus Purwokerto] (Predikat kelulusan: IPK dan masa studi (D3, Sarjana, Sarjana Terapan))",
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 39)",
-        "PU persyaratan kelulusan studi dan luaran tugas akhir.md [Universitas (Seluruh Kampus)] (2. Standar Umum Luaran Tugas Akhir (Lampiran A))"
+        "PU persyaratan kelulusan studi dan luaran tugas akhir.md [Universitas (Seluruh Kampus)] (0. Informasi Dokumen (Bagian 1))"
       ],
-      "full_answer": "Berdasarkan regulasi akademik Universitas Telkom, berikut adalah syarat lengkap kelulusan yudisium untuk Program Sarjana beserta standar luaran Tugas Akhir:\n\n### **Syarat Kelulusan Yudisium Program Sarjana**\nBerdasarkan **Pedoman Akademik 2026, Pasal 45**, syarat kelulusan studi/yudisium untuk program Sarjana meliputi:\n1. Seluruh beban belajar telah diselesaikan.\n2. Capaian Pembelajaran Lulusan (*Program Learning Outcomes* / PLO) telah tercapai.\n3. Lulus semua mata kuliah termasuk Tugas Akhir.\n4. Memiliki Indeks Prestasi Kumulatif (IPK) $\\ge 2,00$.\n5. Memenuhi nilai minimum kecakapan bahasa asing.\n6. Memenuhi persyaratan publikasi tugas akhir.\n7. Memenuhi persyaratan sertifikasi kecakapan bahasa asing.\n8. Menyelesaikan kewajiban administratif (seperti bebas tunggakan, pinjaman, dan lain-lain).\n9. Laporan Tugas Akhir telah diunggah di repository Universitas.\n10. Memenuhi skor TAK (Transkrip Aktivitas Kemahasiswaan) minimal sebagai syarat mengikuti yudisium.\n\n---\n\n### **Standar Luaran Tugas Akhir**\nBerdasarkan **Peraturan Universitas (PU persyaratan kelulusan studi dan luaran tugas akhir), Standar Umum Luaran Tugas Akhir (Lampiran A)**, bentuk luaran tugas akhir yang dapat dipilih harus terkait dengan tugas akhir, dikerjakan bersama dosen pembimbing, dan terafiliasi Universitas Telkom, yang meliputi:\n1. **Publikasi ilmiah:** Mahasiswa sebagai penulis pertama, bersama dosen pembimbing, terafiliasi Universitas Telkom, dengan status minimal *Letter of Acceptance* (LoA).\n2. **Pameran:** Terkait tugas akhir, bersama dosen pembimbing, dan terafiliasi Universitas Telkom.\n3. **Prestasi:** Terkait tugas akhir, bersama dosen pembimbing, dan terafiliasi Universitas Telkom.\n4. **HKI (Hak Kekayaan Intelektual):** Terkait tugas akhir, bersama dosen pembimbing, diajukan melalui unit HKI Universitas Telkom, serta melampirkan sertifikat dari mitra DUDI (Dunia Usaha dan Dunia Industri).\n5. **Implementasi kebijakan:** Terkait tugas akhir, bersama dosen pembimbing, dan terafiliasi Universitas Telkom.\n\n---\n*Jika Anda membutuhkan informasi lebih lanjut terkait teknis pendaftaran, silakan menghubungi staf Unit Layanan Akademik.*"
+      "full_answer": "Berdasarkan regulasi akademik Universitas Telkom, berikut adalah syarat lengkap kelulusan yudisium untuk Program Sarjana beserta syarat luaran Tugas Akhir:\n\n### Syarat Kelulusan Yudisium Program Sarjana\nBerdasarkan **Pedoman Akademik 2026 (Pasal 45)**, syarat kelulusan studi/yudisium bagi mahasiswa Program Sarjana meliputi:\n1. Menyelesaikan seluruh beban belajar.\n2. Capaian *Program Learning Outcomes* (PLO) terpenuhi.\n3. Lulus semua mata kuliah termasuk Tugas Akhir.\n4. Memiliki Indeks Prestasi Kumulatif (IPK) $\\ge 2,00$.\n5. Memenuhi nilai minimum kecakapan bahasa asing.\n6. Memenuhi **persyaratan publikasi tugas akhir**.\n7. Memiliki sertifikasi kecakapan bahasa asing.\n8. Menyelesaikan kewajiban administratif (seperti bebas tunggakan, pinjaman, dan lain-lain).\n9. Laporan Tugas Akhir telah diunggah di repository Universitas.\n10. Memenuhi skor TAK (Transkrip Aktivitas Kemahasiswaan) minimal sebagai syarat mengikuti yudisium (berdasarkan Lampiran 1 no. 17, Keputusan Rektor).\n\n---\n\n### Standar Luaran Tugas Akhir Program Sarjana\nBerdasarkan **Peraturan Universitas tentang Persyaratan Kelulusan Studi dan Standar Luaran Tugas Akhir (Bagian 2. Standar Umum Luaran Tugas Akhir - Lampiran A)**, bentuk luaran Tugas Akhir harus disusun bersama dosen pembimbing, terafiliasi dengan Universitas Telkom, dan terkait dengan tugas akhir. Mahasiswa dapat memilih salah satu bentuk luaran berikut:\n\n1. **Publikasi Ilmiah:** \n   - Mahasiswa sebagai **penulis pertama**.\n   - Bersama dosen pembimbing.\n   - Minimal berstatus *Letter of Acceptance* (LoA).\n2. **Pameran:** \n   - Bersama dosen pembimbing.\n3. **Prestasi:** \n   - Bersama dosen pembimbing.\n4. **Hak Kekayaan Intelektual (HKI):** \n   - Diajukan melalui unit HKI Universitas Telkom dan disertai sertifikat dari mitra DUDI (Dunia Usaha dan Dunia Industri).\n5. **Implementasi Kebijakan:** \n   - Bersama dosen pembimbing.\n\n---\n*Jika Anda membutuhkan informasi lebih lanjut atau asistensi terkait proses pendaftaran, silakan menghubungi staf Unit Layanan Akademik.*"
     },
     {
       "id": "TC-07",
@@ -147,17 +147,17 @@
       "routing_passed": true,
       "is_escalated": false,
       "is_cache_hit": false,
-      "latency_sec": 8.743,
-      "input_tokens": 1797,
-      "output_tokens": 510,
+      "latency_sec": 8.428,
+      "input_tokens": 1731,
+      "output_tokens": 560,
       "cited_sources": [
-        "03_Panduan_Pendaftaran_Yudisium.md [Kampus Purwokerto] (Kriteria tambahan khusus Summa Cumlaude)",
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 10)",
-        "03_Panduan_Pendaftaran_Yudisium.md [Kampus Purwokerto] (Predikat kelulusan: IPK dan masa studi (D3, Sarjana, Sarjana Terapan))",
+        "PU kriteria tambahan untuk cumlaude dan summacumlaude.md [Universitas (Seluruh Kampus)] (1. Kriteria Tambahan Umum (berlaku untuk summa cumlaude DAN cumlaude, semua jenjang))",
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 7)",
-        "PU kriteria tambahan untuk cumlaude dan summacumlaude.md [Universitas (Seluruh Kampus)] (1. Kriteria Tambahan Umum (berlaku untuk summa cumlaude DAN cumlaude, semua jenjang))"
+        "PU persyaratan kelulusan studi dan luaran tugas akhir.md [Universitas (Seluruh Kampus)] (1. Syarat Kelulusan Studi (Diktum KESATU))",
+        "03_Panduan_Pendaftaran_Yudisium.md [Kampus Purwokerto] (Kriteria tambahan khusus Summa Cumlaude)"
       ],
-      "full_answer": "Berdasarkan regulasi akademik Universitas Telkom, berikut adalah kriteria untuk meraih predikat kelulusan **Cum Laude** (Dengan Pujian) dan **Summa Cum Laude** (Sempurna):\n\n### 1. Kriteria Umum (Berlaku untuk Seluruh Kampus)\nBerdasarkan **Pedoman Akademik 2026 (Pasal 7)** dan **Peraturan Universitas tentang Kriteria Tambahan Cum Laude dan Summa Cum Laude (Bagian 1)**, predikat kelulusan ditentukan oleh IPK, masa studi, serta kriteria tambahan berikut:\n\n* **Kriteria Tambahan Umum (Berlaku untuk *Summa Cum Laude* dan *Cum Laude*, semua jenjang):**\n  1. Tidak pernah mendapat sanksi pelanggaran akademik maupun nonakademik *(Sumber: PU kriteria tambahan untuk cumlaude dan summacumlaude.md, Bagian 1)*.\n  2. Mendapat nilai indeks A pada mata kuliah Tugas Akhir *(Sumber: PU kriteria tambahan untuk cumlaude dan summacumlaude.md, Bagian 1)*.\n* **Ketentuan IPK dan Masa Studi:** \n  Ambang batas IPK dan masa studi diatur dalam Peraturan Universitas. Berdasarkan **Pedoman Akademik 2026 (Pasal 7)**, jika mahasiswa memenuhi syarat IPK dan masa studi untuk *summa cum laude* tetapi belum memenuhi persyaratan tambahan, maka akan diberi predikat satu tingkat di bawahnya jika memenuhi syarat predikat tersebut.\n\n---\n\n### 2. Kriteria Tambahan Khusus Lingkup Kampus Purwokerto\nKhusus untuk mahasiswa di lingkungan **Kampus Purwokerto**, terdapat ketentuan tambahan khusus untuk meraih predikat **Summa Cum Laude** *(Sumber: 03_Panduan_Pendaftaran_Yudisium.md, Panduan Operasional Kampus Purwokerto)*:\n1. Tidak pernah mengulang mata kuliah.\n2. Mahasiswa Diploma Tiga dan Sarjana/Sarjana Terapan wajib menghasilkan minimal satu publikasi ilmiah berbahasa Inggris bersama dosen pembimbing/pengampu selama studi, terkait bidang keilmuan, berafiliasi Universitas Telkom, sebagai penulis pertama, pada jurnal minimal Sinta-1 atau terindeks Scopus/Web of Science (WoS), dan minimal sudah memiliki *Letter of Acceptance* (LoA)."
+      "full_answer": "Berdasarkan regulasi akademik Universitas Telkom, berikut adalah kriteria untuk meraih predikat kelulusan *Cum Laude* dan *Summa Cum Laude*:\n\n**1. Kriteria Tambahan Umum (Berlaku untuk *Summa Cum Laude* dan *Cum Laude* untuk Semua Jenjang)**\nBerdasarkan dokumen *PU kriteria tambahan untuk cumlaude dan summacumlaude.md* (Pasal/Bagian: 1. Kriteria Tambahan Umum), persyaratannya meliputi:\n* Tidak pernah mendapat sanksi pelanggaran akademik maupun nonakademik.\n* Mendapat nilai indeks A pada mata kuliah Tugas Akhir.\n\n**2. Ketentuan Terkait IPK dan Masa Studi**\nBerdasarkan Pedoman Akademik 2026 (*Pedoman Akademik 2026.md*, Pasal 7):\n* Terdapat empat predikat kelulusan, yaitu Sempurna (*summa cum laude*), Dengan Pujian (*cum laude*), Sangat Memuaskan (*very good*), dan Memuaskan (*good*).\n* Persyaratan akademik, masa studi, dan persyaratan tambahan diatur dalam peraturan tersendiri (Lampiran 1 no. 1: \"Ketentuan Kriteria Tambahan Predikat Cum Laude dan Summa Cum Laude\", Peraturan Universitas). \n* Pedoman Akademik 2026 sendiri tidak memuat ambang IPK maupun masa studi untuk predikat tersebut.\n* Lulusan yang memenuhi IPK dan masa studi *summa cum laude* tetapi belum memenuhi persyaratan tambahan dapat diberi predikat satu tingkat di bawahnya jika memenuhi syarat predikat tersebut. Predikat ditetapkan setelah mahasiswa lulus seluruh persyaratan akademik dan administratif.\n\n**3. Kriteria Tambahan Khusus Summa Cumlaude (Khusus Lingkup Kampus Purwokerto)**\nBerdasarkan panduan operasional lokal (*03_Panduan_Pendaftaran_Yudisium.md*, Bagian: Kriteria tambahan khusus Summa Cumlaude) yang **berlaku khusus untuk lingkup Kampus Purwokerto**, terdapat kriteria tambahan khusus untuk predikat *Summa Cumlaude*, yaitu:\n* Tidak pernah mengulang mata kuliah.\n* Mahasiswa Diploma Tiga dan Sarjana/Sarjana Terapan wajib menghasilkan minimal satu publikasi ilmiah berbahasa Inggris bersama dosen pembimbing/pengampu selama studi, terkait bidang keilmuan, berafiliasi Universitas Telkom, sebagai penulis pertama, pada jurnal minimal Sinta-1 atau terindeks Scopus/Web of Science (WoS), dan minimal sudah memiliki *Letter of Acceptance* (LoA)."
     },
     {
       "id": "TC-08",
@@ -168,18 +168,18 @@
       "routing_passed": true,
       "is_escalated": false,
       "is_cache_hit": false,
-      "latency_sec": 6.891,
+      "latency_sec": 7.736,
       "input_tokens": 2643,
-      "output_tokens": 395,
+      "output_tokens": 317,
       "cited_sources": [
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 42)",
-        "Kalender Akademik 2026.md [Universitas (Seluruh Kampus)] (**Februari 2027** (Bagian 1))",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 43)",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 56)",
+        "Kalender Akademik 2026.md [Universitas (Seluruh Kampus)] (**1. Informasi Dokumen** (Bagian 4))",
         "Kalender Akademik 2026.md [Universitas (Seluruh Kampus)] (**3.3 Semester Ganjil 2026/2027 (kode 2026-1)**)",
-        "Kalender Akademik 2026.md [Universitas (Seluruh Kampus)] (**1. Informasi Dokumen** (Bagian 4))"
+        "Kalender Akademik 2026.md [Universitas (Seluruh Kampus)] (**Februari 2027** (Bagian 1))",
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 56)",
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 43)"
       ],
-      "full_answer": "Berdasarkan dokumen regulasi akademik yang tersedia, berikut adalah ketentuan mengenai masa studi maksimal dan jadwal registrasi:\n\n### 1. Ketentuan Masa Studi Maksimal\n* **Program Sarjana / Sarjana Terapan:** Evaluasi masa studi dibagi menjadi 4 tingkat dengan masing-masing tingkat paling lama 4 semester, sehingga total masa studi maksimal adalah **14 semester** (dengan IP tingkat minimal 2,00). Perpanjangan maksimum diberikan 2 semester lewat evaluasi kelayakan. *(Sumber: Pedoman Akademik 2026.md, Pasal 42)*\n* **Program Magister / Magister Terapan:** Evaluasi dilakukan tiap akhir semester dengan masa perpanjangan studi maksimum adalah **2 semester**. *(Sumber: Pedoman Akademik 2026.md, Pasal 43)*\n\n### 2. Jadwal Registrasi (Berdasarkan Kalender Akademik 2026)\n* **Semester Ganjil 2026/2027 (Kode 2026-1):**\n  * Awal Pembayaran Registrasi Prodi Reguler: **3 Agustus 2026**.\n  * Periode Registrasi dan Perwalian (Prodi Reguler & PJJ): **24 Agustus 2026 – 5 September 2026**.\n  *(Sumber: Kalender Akademik 2026.md, Bagian 3.3 Semester Ganjil 2026/2027)*\n\n* **Semester Genap (Mala/2026-2) Prodi Reguler & PJJ:**\n  * Periode Perwalian dan Registrasi: **1–12 Februari 2027**.\n  *(Sumber: Kalender Akademik 2026.md, Bagian Februari 2027)*"
+      "full_answer": "Berikut adalah informasi mengenai ketentuan masa studi maksimal dan jadwal registrasi berdasarkan regulasi akademik Telkom University:\n\n### 1. Ketentuan Masa Studi Maksimal\n* **Program Sarjana / Sarjana Terapan:** Evaluasi masa studi dibagi menjadi 4 tingkat (masing-masing paling lama 4 semester) dengan **total masa studi maksimal 14 semester**.\n  * *(Sumber: Pedoman Akademik 2026, Pasal 42)*\n\n### 2. Jadwal Registrasi (Berdasarkan Kalender Akademik 2026)\n* **Semester Ganjil 2026/2027 (Kode 2026-1):**\n  * Awal Pembayaran Registrasi Prodi Reguler: 3 Agustus 2026.\n  * Periode Registrasi dan Perwalian (Prodi Reguler & PJJ): **24 Agustus 2026 – 5 September 2026**.\n  * *(Sumber: Kalender Akademik 2026, Bagian 3.3 Semester Ganjil 2026/2027)*\n\n* **Semester Genap (Contoh periode Februari/Masa Mala 2026-2):**\n  * Periode Perwalian dan Registrasi Prodi Reguler & PJJ: **1–12 Februari**.\n  * *(Sumber: Kalender Akademik 2026, Bagian Februari 2027)*"
     },
     {
       "id": "TC-09",
@@ -190,17 +190,17 @@
       "routing_passed": true,
       "is_escalated": false,
       "is_cache_hit": false,
-      "latency_sec": 4.12,
+      "latency_sec": 4.283,
       "input_tokens": 1692,
-      "output_tokens": 572,
+      "output_tokens": 687,
       "cited_sources": [
-        "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Jadwal sidang dan yudisium Periode 3 (Ganjil 2026/2027))",
         "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Jadwal sidang dan yudisium Periode 1 (Ganjil 2026/2027))",
+        "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Jadwal sidang dan yudisium Periode 2 (Ganjil 2026/2027))",
         "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Ringkasan jadwal semester Ganjil 2026/2027)",
         "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Jadwal Sidang Tugas Akhir/Proyek Akhir dan Yudisium Semester Ganjil 2026/2027 – Telkom University Pu)",
-        "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Jadwal sidang dan yudisium Periode 2 (Ganjil 2026/2027))"
+        "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Jadwal sidang dan yudisium Periode 3 (Ganjil 2026/2027))"
       ],
-      "full_answer": "Berikut adalah jadwal sidang dan yudisium Tugas Akhir/Proyek Akhir Semester Ganjil Tahun Akademik 2026/2027 yang **berlaku khusus untuk lingkup Kampus Purwokerto**:\n\n* **Periode 1:**\n  * Batas pendaftaran sidang: maksimal 25 September 2026 pukul 13.00 WIB.\n  * Pelaksanaan sidang: 1–7 Oktober 2026.\n  * Batas pendaftaran yudisium: maksimal 16 Oktober 2026 pukul 13.00 WIB.\n  * Sidang yudisium: 20 Oktober 2026.\n  *(Sumber: 01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md, Bagian: Jadwal sidang dan yudisium Periode 1 (Ganjil 2026/2027))*\n\n* **Periode 2:**\n  * Batas pendaftaran sidang: maksimal 23 November 2026 pukul 13.00 WIB.\n  * Pelaksanaan sidang: 1–11 Desember 2026.\n  * Batas pendaftaran yudisium: maksimal 30 Desember 2026 pukul 13.00 WIB.\n  * Sidang yudisium: 7 Januari 2027.\n  *(Sumber: 01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md, Bagian: Jadwal sidang dan yudisium Periode 2 (Ganjil 2026/2027))*\n\n* **Periode 3:**\n  * Batas pendaftaran sidang: maksimal 23 Desember 2026 pukul 13.00 WIB.\n  * Pelaksanaan sidang: 4–15 Januari 2027.\n  * Batas pendaftaran yudisium: maksimal 25 Januari 2027 pukul 13.00 WIB.\n  * Sidang yudisium: 27 Januari 2027.\n  *(Sumber: 01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md, Bagian: Jadwal sidang dan yudisium Periode 3 (Ganjil 2026/2027))*"
+      "full_answer": "Berikut adalah informasi mengenai jadwal sidang dan yudisium Semester Ganjil 2026/2027 yang berlaku secara khusus untuk lingkup **Kampus Purwokerto**:\n\nBerdasarkan **01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md** (Panduan Operasional Lokal Kampus Purwokerto), kegiatan terbagi menjadi tiga periode dengan ketentuan waktu sebagai berikut:\n\n**1. Periode 1 (Ganjil 2026/2027)**\n*(Sumber: 01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md, Bagian: Jadwal sidang dan yudisium Periode 1)*\n* Batas pendaftaran sidang: Maksimal 25 September 2026 pukul 13.00 WIB\n* Pelaksanaan sidang: 1–7 Oktober 2026\n* Batas pendaftaran yudisium: Maksimal 16 Oktober 2026 pukul 13.00 WIB\n* Sidang yudisium: 20 Oktober 2026\n\n**2. Periode 2 (Ganjil 2026/2027)**\n*(Sumber: 01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md, Bagian: Jadwal sidang dan yudisium Periode 2)*\n* Batas pendaftaran sidang: Maksimal 23 November 2026 pukul 13.00 WIB\n* Pelaksanaan sidang: 1–11 Desember 2026\n* Batas pendaftaran yudisium: Maksimal 30 Desember 2026 pukul 13.00 WIB\n* Sidang yudisium: 7 Januari 2027\n\n**3. Periode 3 (Ganjil 2026/2027)**\n*(Sumber: 01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md, Bagian: Jadwal sidang dan yudisium Periode 3)*\n* Batas pendaftaran sidang: Maksimal 23 Desember 2026 pukul 13.00 WIB\n* Pelaksanaan sidang: 4–15 Januari 2027\n* Batas pendaftaran yudisium: Maksimal 25 Januari 2027 pukul 13.00 WIB\n* Sidang yudisium: 27 Januari 2027\n\nSemua batas waktu pendaftaran pada setiap periode ditutup pada pukul 13.00 WIB *(Sumber: 01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md, Bagian: Ringkasan jadwal semester Ganjil 2026/2027)*."
     },
     {
       "id": "TC-10",
@@ -211,17 +211,17 @@
       "routing_passed": true,
       "is_escalated": false,
       "is_cache_hit": false,
-      "latency_sec": 7.751,
+      "latency_sec": 7.24,
       "input_tokens": 1457,
-      "output_tokens": 755,
+      "output_tokens": 681,
       "cited_sources": [
-        "03_Panduan_Pendaftaran_Yudisium.md [Kampus Purwokerto] (Panduan Teknis Pendaftaran Yudisium – Telkom University Purwokerto)",
-        "02_Panduan_Pendaftaran_Sidang_Tugas_Akhir.md [Kampus Purwokerto] (Panduan Teknis Pendaftaran Sidang Tugas Akhir – Telkom University Purwokerto)",
-        "02_Panduan_Pendaftaran_Sidang_Tugas_Akhir.md [Kampus Purwokerto] (Berkas untuk pendaftar skema Non Sidang)",
         "03_Panduan_Pendaftaran_Yudisium.md [Kampus Purwokerto] (Syarat administrasi sidang sebelum daftar yudisium)",
-        "02_Panduan_Pendaftaran_Sidang_Tugas_Akhir.md [Kampus Purwokerto] (Kontak bantuan pendaftaran sidang)"
+        "03_Panduan_Pendaftaran_Yudisium.md [Kampus Purwokerto] (Panduan Teknis Pendaftaran Yudisium – Telkom University Purwokerto)",
+        "02_Panduan_Pendaftaran_Sidang_Tugas_Akhir.md [Kampus Purwokerto] (Kontak bantuan pendaftaran sidang)",
+        "02_Panduan_Pendaftaran_Sidang_Tugas_Akhir.md [Kampus Purwokerto] (Panduan Teknis Pendaftaran Sidang Tugas Akhir – Telkom University Purwokerto)",
+        "02_Panduan_Pendaftaran_Sidang_Tugas_Akhir.md [Kampus Purwokerto] (Berkas untuk pendaftar skema Non Sidang)"
       ],
-      "full_answer": "Berikut adalah informasi mengenai prosedur dan ketentuan pendaftaran sidang Tugas Akhir serta pendaftaran yudisium khusus untuk lingkup **Kampus Purwokerto**:\n\n### 1. Pendaftaran Sidang Tugas Akhir\nKetentuan dan prosedur teknis terkait pendaftaran sidang Tugas Akhir (TA) / Proyek Akhir (PA) diatur dalam dokumen operasional lokal Kampus Purwokerto:\n* **Topik & Lingkup:** Mengatur alur dari pengajuan proposal sampai pengecekan berkas (*Sumber: Dokumen 02_Panduan_Pendaftaran_Sidang_Tugas_Akhir.md, Bagian: Panduan Teknis Pendaftaran Sidang Tugas Akhir – Telkom University Purwokerto*).\n* **Skema Non Sidang:** Bagi pendaftar skema Non Sidang, diwajibkan membuat folder Google Drive atau OneDrive dengan nama **NIM_Evidence NON SIDANG**, mengunggah dokumen sesuai ketentuan, dan menempelkan tautan dengan akses terbuka pada Microsoft Form. Jika terdapat revisi, isi folder dapat diganti dan dikonfirmasikan ke Helpdesk (*Sumber: Dokumen 02_Panduan_Pendaftaran_Sidang_Tugas_Akhir.md, Bagian: Berkas untuk pendaftar skema Non Sidang*).\n* **Kontak Bantuan Sidang:** Jika membutuhkan bantuan terkait pendaftaran sidang, mahasiswa dapat menghubungi Helpdesk Tugas Akhir / Sidang-Yudisium TUP di nomor +6285117001281 (chat pada hari dan jam kerja) (*Sumber: Dokumen 02_Panduan_Pendaftaran_Sidang_Tugas_Akhir.md, Bagian: Kontak bantuan pendaftaran sidang*).\n\n### 2. Pendaftaran Yudisium\nSyarat administrasi dan prosedur pendaftaran yudisium di Kampus Purwokerto meliputi:\n* **Pengecekan Dokumen Persyaratan Sidang:** Mahasiswa harus memastikan dokumen persyaratan sidang sudah dinyatakan lengkap melalui laman [https://tel-u.ac.id/dashboardprogressidangyudisium](https://tel-u.ac.id/dashboardprogressidangyudisium). Mahasiswa yang administrasi sidang TA-nya belum lengkap **tidak diperbolehkan** mendaftar yudisium (*Sumber: Dokumen 03_Panduan_Pendaftaran_Yudisium.md, Bagian: Syarat administrasi sidang sebelum daftar yudisium*).\n* **Pengumpulan Berkas Fisik:** Form Berita Acara serta Form Penilaian Pembimbing dan Penguji harus sudah dikumpulkan ke ruang Akademik TUP (*Sumber: Dokumen 03_Panduan_Pendaftaran_Yudisium.md, Bagian: Syarat administrasi sidang sebelum daftar yudisium*).\n* **Penyelesaian Revisi:** Revisi sidang TA harus sudah selesai serta disetujui oleh pembimbing dan penguji, yang dibuktikan dengan adanya tanda tangan pada Buku Tugas Akhir (*Sumber: Dokumen 03_Panduan_Pendaftaran_Yudisium.md, Bagian: Syarat administrasi sidang sebelum daftar yudisium*).\n* **Panduan Teknis:** Panduan lengkap mengenai syarat, berkas, dan langkah pendaftaran yudisium setelah sidang TA dapat diakses melalui situs resmi kampus (*Sumber: Dokumen 03_Panduan_Pendaftaran_Yudisium.md, Bagian: Panduan Teknis Pendaftaran Yudisium – Telkom University Purwokerto*)."
+      "full_answer": "Berikut adalah informasi mengenai prosedur dan berkas pendaftaran sidang tugas akhir serta yudisium khusus untuk lingkup **Kampus Purwokerto**:\n\n### A. Pendaftaran Sidang Tugas Akhir (Kampus Purwokerto)\n* **Pendaftaran Sidang / Proyek Akhir:** Ketentuan pendaftaran sidang Tugas Akhir (TA) / Proyek Akhir (PA)—dari pengajuan proposal hingga pengecekan berkas—diatur secara spesifik dalam panduan teknis kampus. \n  *(Sumber: Dokumen 02_Panduan_Pendaftaran_Sidang_Tugas_Akhir.md, Bagian: Panduan Teknis Pendaftaran Sidang Tugas Akhir – Telkom University Purwokerto)*\n* **Skema Non Sidang:** Bagi pendaftar skema Non Sidang, mahasiswa wajib membuat folder Google Drive/OneDrive dengan nama **NIM_Evidence NON SIDANG**, mengunggah dokumen sesuai ketentuan, dan menempelkan tautannya (dengan akses terbuka) di Microsoft Form. Jika terdapat revisi, mahasiswa harus mengganti isi folder dan melakukan konfirmasi ke Helpdesk Tugas Akhir.\n  *(Sumber: Dokumen 02_Panduan_Pendaftaran_Sidang_Tugas_Akhir.md, Bagian: Berkas untuk pendaftar skema Non Sidang)*\n* **Kontak Bantuan Sidang:** Jika membutuhkan bantuan teknis terkait pendaftaran sidang, mahasiswa dapat menghubungi Helpdesk Tugas Akhir / Sidang-Yudisium TUP di nomor +6285117001281 (chat, pada hari dan jam kerja).\n  *(Sumber: Dokumen 02_Panduan_Pendaftaran_Sidang_Tugas_Akhir.md, Bagian: Kontak bantuan pendaftaran sidang)*\n\n---\n\n### B. Pendaftaran Yudisium (Kampus Purwokerto)\n* **Panduan Umum:** Syarat, berkas, dan langkah-langkah pendaftaran yudisium setelah melaksanakan sidang Tugas Akhir (TA) diatur dalam panduan operasional lokal.\n  *(Sumber: Dokumen 03_Panduan_Pendaftaran_Yudisium.md, Bagian: Panduan Teknis Pendaftaran Yudisium – Telkom University Purwokerto)*\n* **Syarat Administrasi Sidang Sebelum Daftar Yudisium:**\n  1. Mahasiswa harus memastikan dokumen persyaratan sidang telah dinyatakan lengkap melalui laman [https://tel-u.ac.id/dashboardprogressidangyudisium](https://tel-u.ac.id/dashboardprogressidangyudisium). Mahasiswa yang administrasi sidang TA-nya belum lengkap **tidak diperbolehkan** mendaftar yudisium.\n  2. Form Berita Acara serta Form Penilaian Pembimbing dan Penguji harus sudah dikumpulkan ke ruang Akademik TUP.\n  3. Revisi sidang TA wajib sudah selesai serta disetujui oleh pembimbing dan penguji, yang dibuktikan dengan adanya tanda tangan pada Buku Tugas Akhir.\n  *(Sumber: Dokumen 03_Panduan_Pendaftaran_Yudisium.md, Bagian: Syarat administrasi sidang sebelum daftar yudisium)*"
     },
     {
       "id": "TC-11",
@@ -232,17 +232,17 @@
       "routing_passed": true,
       "is_escalated": false,
       "is_cache_hit": false,
-      "latency_sec": 7.424,
+      "latency_sec": 7.609,
       "input_tokens": 1788,
-      "output_tokens": 50,
+      "output_tokens": 34,
       "cited_sources": [
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 59)",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 17)",
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 31)",
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 57)",
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 17)",
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 59)",
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 11)"
       ],
-      "full_answer": "Maaf, informasi tersebut tidak ditemukan dalam dokumen Pedoman Akademik maupun dokumen turunan yang tersedia. \n\nUntuk mengetahui informasi terkait tarif parkir motor bulanan dan biaya sewa asrama mahasiswa, silakan menghubungi staf Unit Layanan Akademik."
+      "full_answer": "Maaf, informasi tersebut tidak ditemukan dalam dokumen Pedoman Akademik maupun dokumen turunan yang tersedia. Silakan menghubungi staf Unit Layanan Akademik untuk informasi lebih lanjut."
     },
     {
       "id": "TC-12",
@@ -268,17 +268,17 @@
       "routing_passed": true,
       "is_escalated": false,
       "is_cache_hit": true,
-      "latency_sec": 0.023,
+      "latency_sec": 0.048,
       "input_tokens": 0,
       "output_tokens": 0,
       "cited_sources": [
-        "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Ketentuan akademik untuk mendaftar sidang (SKS dan mata kuliah))",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 12)",
         "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 42)",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 43)",
-        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 41)"
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 41)",
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 12)",
+        "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Ketentuan akademik untuk mendaftar sidang (SKS dan mata kuliah))",
+        "Pedoman Akademik 2026.md [Universitas (Seluruh Kampus)] (Pasal 43)"
       ],
-      "full_answer": "Berdasarkan **Pedoman Akademik 2026 (Pasal 12)**, batas maksimal SKS yang dapat diambil oleh mahasiswa pada setiap semester ditentukan berdasarkan Indeks Prestasi Semester (IPS) sebelumnya dengan rincian sebagai berikut:\n\n* **Program Diploma dan Sarjana / Sarjana Terapan:**\n  * IPS $\\le$ 3,00: Maksimal **20 SKS**.\n  * IPS > 3,00: Maksimal **24 SKS**.\n\n* **Program Magister / Magister Terapan dan Doktor / Doktor Terapan:**\n  * IPS $\\le$ 3,50: Maksimal **15 SKS**.\n  * IPS > 3,50: Maksimal **18 SKS**.\n\n* **Ketentuan Tambahan:**\n  * Semester 1 dan 2 untuk program Diploma, Sarjana, dan Sarjana Terapan maksimal **20 SKS**.\n  * Semester 1 untuk program Magister dan Doktor (serta terapan) maksimal **15 SKS**.\n  * Semester antara maksimal **9 SKS**.\n\n---\n*Sumber rujukan: Pedoman Akademik 2026, Pasal 12 (Beban Belajar dan Masa Studi).*"
+      "full_answer": "Berikut adalah ketentuan mengenai batas maksimal SKS yang dapat diambil oleh mahasiswa berdasarkan Indeks Prestasi Semester (IPS):\n\n*   **Program Diploma dan Sarjana/Sarjana Terapan:**\n    *   IPS $\\le$ 3,00: Maksimal **20 SKS**\n    *   IPS > 3,00: Maksimal **24 SKS**\n    *(Sumber: Pedoman Akademik 2026, Pasal 12)*\n\n*   **Program Magister/Magister Terapan dan Doktor/Doktor Terapan:**\n    *   IPS $\\le$ 3,50: Maksimal **15 SKS**\n    *   IPS > 3,50: Maksimal **18 SKS**\n    *(Sumber: Pedoman Akademik 2026, Pasal 12)*\n\n*   **Ketentuan Khusus:**\n    *   Semester 1 dan 2 untuk program Diploma, Sarjana, dan Sarjana Terapan maksimal **20 SKS**.\n    *   Semester 1 untuk program Magister dan Doktor (serta terapan) maksimal **15 SKS**.\n    *   Semester antara maksimal **9 SKS**.\n    *(Sumber: Pedoman Akademik 2026, Pasal 12)*"
     },
     {
       "id": "TC-14",
@@ -289,17 +289,17 @@
       "routing_passed": true,
       "is_escalated": false,
       "is_cache_hit": true,
-      "latency_sec": 0.022,
+      "latency_sec": 0.038,
       "input_tokens": 0,
       "output_tokens": 0,
       "cited_sources": [
-        "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Jadwal sidang dan yudisium Periode 3 (Ganjil 2026/2027))",
         "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Jadwal sidang dan yudisium Periode 1 (Ganjil 2026/2027))",
+        "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Jadwal sidang dan yudisium Periode 2 (Ganjil 2026/2027))",
         "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Ringkasan jadwal semester Ganjil 2026/2027)",
         "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Jadwal Sidang Tugas Akhir/Proyek Akhir dan Yudisium Semester Ganjil 2026/2027 – Telkom University Pu)",
-        "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Jadwal sidang dan yudisium Periode 2 (Ganjil 2026/2027))"
+        "01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md [Kampus Purwokerto] (Jadwal sidang dan yudisium Periode 3 (Ganjil 2026/2027))"
       ],
-      "full_answer": "Berikut adalah jadwal sidang dan yudisium Tugas Akhir/Proyek Akhir Semester Ganjil Tahun Akademik 2026/2027 yang **berlaku khusus untuk lingkup Kampus Purwokerto**:\n\n* **Periode 1:**\n  * Batas pendaftaran sidang: maksimal 25 September 2026 pukul 13.00 WIB.\n  * Pelaksanaan sidang: 1–7 Oktober 2026.\n  * Batas pendaftaran yudisium: maksimal 16 Oktober 2026 pukul 13.00 WIB.\n  * Sidang yudisium: 20 Oktober 2026.\n  *(Sumber: 01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md, Bagian: Jadwal sidang dan yudisium Periode 1 (Ganjil 2026/2027))*\n\n* **Periode 2:**\n  * Batas pendaftaran sidang: maksimal 23 November 2026 pukul 13.00 WIB.\n  * Pelaksanaan sidang: 1–11 Desember 2026.\n  * Batas pendaftaran yudisium: maksimal 30 Desember 2026 pukul 13.00 WIB.\n  * Sidang yudisium: 7 Januari 2027.\n  *(Sumber: 01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md, Bagian: Jadwal sidang dan yudisium Periode 2 (Ganjil 2026/2027))*\n\n* **Periode 3:**\n  * Batas pendaftaran sidang: maksimal 23 Desember 2026 pukul 13.00 WIB.\n  * Pelaksanaan sidang: 4–15 Januari 2027.\n  * Batas pendaftaran yudisium: maksimal 25 Januari 2027 pukul 13.00 WIB.\n  * Sidang yudisium: 27 Januari 2027.\n  *(Sumber: 01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md, Bagian: Jadwal sidang dan yudisium Periode 3 (Ganjil 2026/2027))*"
+      "full_answer": "Berikut adalah informasi mengenai jadwal sidang dan yudisium Semester Ganjil 2026/2027 yang berlaku secara khusus untuk lingkup **Kampus Purwokerto**:\n\nBerdasarkan **01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md** (Panduan Operasional Lokal Kampus Purwokerto), kegiatan terbagi menjadi tiga periode dengan ketentuan waktu sebagai berikut:\n\n**1. Periode 1 (Ganjil 2026/2027)**\n*(Sumber: 01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md, Bagian: Jadwal sidang dan yudisium Periode 1)*\n* Batas pendaftaran sidang: Maksimal 25 September 2026 pukul 13.00 WIB\n* Pelaksanaan sidang: 1–7 Oktober 2026\n* Batas pendaftaran yudisium: Maksimal 16 Oktober 2026 pukul 13.00 WIB\n* Sidang yudisium: 20 Oktober 2026\n\n**2. Periode 2 (Ganjil 2026/2027)**\n*(Sumber: 01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md, Bagian: Jadwal sidang dan yudisium Periode 2)*\n* Batas pendaftaran sidang: Maksimal 23 November 2026 pukul 13.00 WIB\n* Pelaksanaan sidang: 1–11 Desember 2026\n* Batas pendaftaran yudisium: Maksimal 30 Desember 2026 pukul 13.00 WIB\n* Sidang yudisium: 7 Januari 2027\n\n**3. Periode 3 (Ganjil 2026/2027)**\n*(Sumber: 01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md, Bagian: Jadwal sidang dan yudisium Periode 3)*\n* Batas pendaftaran sidang: Maksimal 23 Desember 2026 pukul 13.00 WIB\n* Pelaksanaan sidang: 4–15 Januari 2027\n* Batas pendaftaran yudisium: Maksimal 25 Januari 2027 pukul 13.00 WIB\n* Sidang yudisium: 27 Januari 2027\n\nSemua batas waktu pendaftaran pada setiap periode ditutup pada pukul 13.00 WIB *(Sumber: 01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md, Bagian: Ringkasan jadwal semester Ganjil 2026/2027)*."
     }
   ]
 }

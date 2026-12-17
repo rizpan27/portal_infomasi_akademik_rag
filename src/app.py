@@ -1,16 +1,21 @@
 import base64
 import html
+import io
 import time
 from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 from qdrant_client import QdrantClient
+from analytics import init_db, log_interaction, update_feedback, get_all_logs, clear_logs
 from rag_engine import (
     AcademicRAGEngine,
     COLLECTION_NAME,
     CACHE_COLLECTION_NAME,
     QDRANT_URL
 )
+
+# Pastikan database analitik SQLite siap
+init_db()
 
 ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 AI_AVATAR = str(ASSETS_DIR / "ai_icon.png")
@@ -35,7 +40,7 @@ st.set_page_config(
 COOLDOWN_SECONDS = 5
 MAX_MESSAGES_PER_MINUTE = 5
 DEFAULT_TOP_K = 5
-SHOW_ADMIN_MENU = False  # Ubah ke True jika ingin menampilkan menu Pengaturan Lanjutan (Admin) di sidebar
+SHOW_ADMIN_MENU = True  # Ubah ke False jika ingin menyembunyikan Panel Demo & Admin di sidebar
 
 # Konfigurasi Periode & Kontak Layanan Akademik (mudah disesuaikan)
 ACTIVE_ACADEMIC_PERIOD = "Semester Ganjil 2026/2027"
@@ -648,8 +653,8 @@ def show_reference_documents_modal():
         )
 
 
-def render_message_meta(meta: dict):
-    """Menampilkan metrik latensi/token dan daftar rujukan regulasi secara seragam."""
+def render_message_meta(meta: dict, msg_idx: int = 0):
+    """Menampilkan metrik latensi/token, tombol feedback Like/Dislike, dan daftar rujukan regulasi."""
     if not meta:
         return
 
@@ -659,6 +664,36 @@ def render_message_meta(meta: dict):
         f"🪙 {meta['input_tokens']} in / {meta['output_tokens']} out"
         f"{cache_badge}"
     )
+
+    # Tombol Umpan Balik (Like / Dislike) untuk jawaban yang tercatat di database
+    log_id = meta.get("log_id")
+    if log_id is not None:
+        current_fb = meta.get("feedback")
+        fb_col1, fb_col2, _ = st.columns([1.4, 1.5, 5])
+        with fb_col1:
+            up_label = "👍 Membantu ✓" if current_fb == "up" else "👍 Membantu"
+            if st.button(
+                up_label,
+                key=f"fb_up_{msg_idx}_{log_id}",
+                disabled=(current_fb == "up"),
+                use_container_width=True,
+            ):
+                update_feedback(log_id, "up")
+                meta["feedback"] = "up"
+                st.toast("Terima kasih! Masukan Anda tersimpan.", icon="👍")
+                st.rerun()
+        with fb_col2:
+            down_label = "👎 Kurang tepat ✓" if current_fb == "down" else "👎 Kurang tepat"
+            if st.button(
+                down_label,
+                key=f"fb_down_{msg_idx}_{log_id}",
+                disabled=(current_fb == "down"),
+                use_container_width=True,
+            ):
+                update_feedback(log_id, "down")
+                meta["feedback"] = "down"
+                st.toast("Terima kasih! Akan kami jadikan bahan evaluasi.", icon="📝")
+                st.rerun()
 
     if meta.get("sources"):
         with st.expander(f"📚 Lihat {len(meta['sources'])} Rujukan Regulasi"):
@@ -815,26 +850,38 @@ with st.sidebar:
 
     top_k = DEFAULT_TOP_K
     if SHOW_ADMIN_MENU:
-        with st.expander("⚙️ Pengaturan Lanjutan (Admin)"):
-            top_k = st.slider(
-                "Jumlah rujukan dokumen:",
-                min_value=3,
-                max_value=8,
-                value=DEFAULT_TOP_K,
-                help="Semakin besar angkanya, semakin banyak potongan dokumen yang dibaca AI."
-            )
+        st.markdown('<div class="sidebar-section-label">🛠️ Kontrol Demo &amp; Admin</div>', unsafe_allow_html=True)
+        with st.expander("Panel Demo & Pengaturan", expanded=True):
             if is_connected:
                 st.caption(f"Database: **{main_pts} bagian teks** · Cache: **{cache_pts} jawaban**")
             else:
                 st.error(f"Detail error: {main_pts}")
 
-            if st.button("Reset Cache Jawaban", use_container_width=True):
+            if st.button("🔄 Reset Cache Jawaban", use_container_width=True, help="Hapus seluruh Semantic Cache di Qdrant"):
                 try:
                     load_rag_engine().clear_semantic_cache()
-                    st.toast("Cache jawaban berhasil direset!", icon="✅")
+                    st.toast("Semantic Cache berhasil direset!", icon="✅")
                     st.rerun()
                 except Exception as e:
                     st.error(f"Gagal reset cache: {e}")
+
+            if st.button("🧹 Reset Log Analitik", use_container_width=True, help="Kosongkan log Dashboard Analitik"):
+                clear_logs()
+                st.toast("Data analitik berhasil dikosongkan!", icon="🧹")
+                st.rerun()
+
+            if st.button("⏱️ Reset Kuota & Cooldown Demo", use_container_width=True, help="Kembalikan kuota 5/5 pesan agar demo tidak terhenti jeda anti-flood"):
+                st.session_state.request_timestamps = []
+                st.toast("Kuota & cooldown berhasil direset!", icon="⏱️")
+                st.rerun()
+
+            top_k = st.slider(
+                "Jumlah rujukan dokumen (Top-K):",
+                min_value=3,
+                max_value=8,
+                value=DEFAULT_TOP_K,
+                help="Semakin besar angkanya, semakin banyak potongan dokumen yang dibaca AI."
+            )
 
 
 # --- AREA UTAMA: HERO HEADER (STICKY) ---
@@ -869,46 +916,134 @@ except Exception as e:
     st.error(f"Gagal memuat RAG Engine: {e}")
     st.stop()
 
-# Tampilkan riwayat percakapan
-for msg in st.session_state.messages:
-    avatar = AI_AVATAR if msg["role"] == "assistant" else USER_AVATAR
-    with st.chat_message(msg["role"], avatar=avatar):
-        st.markdown(msg["content"])
-        render_message_meta(msg.get("meta"))
+tab_chat, tab_analytics = st.tabs(["💬 Layanan Chat TISA", "📊 Dashboard Analitik"])
 
-# Tampilkan tombol pertanyaan cepat (otomatis terbuka di awal, ringkas setelah ada chat)
-with st.expander("💡 Contoh Pertanyaan Populer", expanded=(len(st.session_state.messages) <= 1)):
-    q_cols = st.columns(2)
-    for idx, item in enumerate(QUICK_QUESTIONS):
-        with q_cols[idx % 2]:
-            btn_label = f"{item['icon']} **{item['category']}** — {item['question']}"
-            if st.button(btn_label, key=f"quick_q_{idx}", use_container_width=True):
-                st.session_state.pending_prompt = item["question"]
-                st.rerun()
+with tab_chat:
+    # Tampilkan riwayat percakapan
+    for idx_msg, msg in enumerate(st.session_state.messages):
+        avatar = AI_AVATAR if msg["role"] == "assistant" else USER_AVATAR
+        with st.chat_message(msg["role"], avatar=avatar):
+            st.markdown(msg["content"])
+            render_message_meta(msg.get("meta"), msg_idx=idx_msg)
 
-# Kotak Catatan / Disclaimer & CTA Helpdesk di bagian paling bawah (sejajar horizontal di desktop)
-st.markdown(
-    f"""
-    <div class="telkom-notice">
-        <div class="telkom-notice-text">
-            <strong>Catatan:</strong> Jawaban dihasilkan AI berdasarkan dokumen pedoman akademik resmi.
-            Jika terdapat perbedaan penafsiran atau informasi belum tersedia, silakan hubungi <strong>Bagian Layanan Akademik</strong>.
+    # Tampilkan tombol pertanyaan cepat (otomatis terbuka di awal, ringkas setelah ada chat)
+    with st.expander("💡 Contoh Pertanyaan Populer", expanded=(len(st.session_state.messages) <= 1)):
+        q_cols = st.columns(2)
+        for idx, item in enumerate(QUICK_QUESTIONS):
+            with q_cols[idx % 2]:
+                btn_label = f"{item['icon']} **{item['category']}** — {item['question']}"
+                if st.button(btn_label, key=f"quick_q_{idx}", use_container_width=True):
+                    st.session_state.pending_prompt = item["question"]
+                    st.rerun()
+
+    # Kotak Catatan / Disclaimer & CTA Helpdesk di bagian paling bawah (sejajar horizontal di desktop)
+    st.markdown(
+        f"""
+        <div class="telkom-notice">
+            <div class="telkom-notice-text">
+                <strong>Catatan:</strong> Jawaban dihasilkan AI berdasarkan dokumen pedoman akademik resmi.
+                Jika terdapat perbedaan penafsiran atau informasi belum tersedia, silakan hubungi <strong>Bagian Layanan Akademik</strong>.
+            </div>
+            <div class="telkom-notice-actions">
+                <a class="helpdesk-wa-btn" href="{html.escape(HELPDESK_WHATSAPP_URL)}" target="_blank" rel="noopener noreferrer">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12.03 2C6.5 2 2 6.49 2 12.02c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33A9.97 9.97 0 0 0 12.03 22C17.56 22 22 17.51 22 11.98 22 6.45 17.56 2 12.03 2Zm5.83 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/>
+                    </svg>
+                    Hubungi Helpdesk (WhatsApp)
+                </a>
+                <span class="helpdesk-loc-pill">📍 Lokasi: {html.escape(HELPDESK_LOCATION)}</span>
+            </div>
         </div>
-        <div class="telkom-notice-actions">
-            <a class="helpdesk-wa-btn" href="{html.escape(HELPDESK_WHATSAPP_URL)}" target="_blank" rel="noopener noreferrer">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12.03 2C6.5 2 2 6.49 2 12.02c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33A9.97 9.97 0 0 0 12.03 22C17.56 22 22 17.51 22 11.98 22 6.45 17.56 2 12.03 2Zm5.83 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/>
-                </svg>
-                Hubungi Helpdesk (WhatsApp)
-            </a>
-            <span class="helpdesk-loc-pill">📍 Lokasi: {html.escape(HELPDESK_LOCATION)}</span>
-        </div>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+        """,
+        unsafe_allow_html=True
+    )
 
-# Input pertanyaan pengguna (baik dari chat_input maupun klik tombol pertanyaan cepat)
+with tab_analytics:
+    st.subheader("📊 Analitik Layanan Informasi Akademik")
+    st.caption("Pemantauan penggunaan, efisiensi Semantic Cache, topik populer, dan pertanyaan yang perlu ditindaklanjuti.")
+
+    df_logs = get_all_logs()
+    if df_logs.empty:
+        st.info("Belum ada interaksi yang tercatat. Ajukan pertanyaan pada tab **Layanan Chat TISA** untuk melihat data analitik.")
+    else:
+        total_q = len(df_logs)
+        cache_hits = int(df_logs["is_cache_hit"].sum())
+        cache_pct = (cache_hits / total_q) * 100 if total_q else 0.0
+        total_escalated = int(df_logs["is_escalated"].sum())
+
+        # Estimasi biaya Gemini Flash-Lite ($0.075/1M input, $0.30/1M output, asumsi 1 USD = Rp 16.000)
+        total_in = int(df_logs["input_tokens"].sum())
+        total_out = int(df_logs["output_tokens"].sum())
+        est_usd = (total_in / 1_000_000) * 0.075 + (total_out / 1_000_000) * 0.30
+        est_idr = est_usd * 16_000
+
+        kpi1, kpi2, kpi3, kpi4 = st.columns(4)
+        kpi1.metric("Total Pertanyaan", f"{total_q}")
+        kpi2.metric("Semantic Cache Hit", f"{cache_pct:.1f}%", f"{cache_hits} kueri hemat token")
+        kpi3.metric("Eskalasi Tier-2", f"{total_escalated}")
+        kpi4.metric("Estimasi Biaya API", f"${est_usd:.4f}", f"≈ Rp {est_idr:,.0f}")
+
+        st.divider()
+        st.markdown("#### 🔥 Topik Paling Sering Ditanyakan")
+        topic_counts = df_logs["topic"].value_counts()
+        st.bar_chart(topic_counts, color="#C8102E")
+
+        st.divider()
+        st.markdown("#### ⚠️ Perlu Tindak Lanjut (Dislike / Out-of-Scope)")
+        followup_df = df_logs[(df_logs["feedback"] == "down") | (df_logs["is_out_of_scope"] == 1)].copy()
+        if followup_df.empty:
+            st.success("Belum ada pertanyaan dengan feedback negatif (Dislike) maupun Out-of-Scope.")
+        else:
+            followup_view = followup_df[
+                ["created_at", "query", "topic", "scope_filter", "feedback", "is_out_of_scope"]
+            ].rename(
+                columns={
+                    "created_at": "Waktu",
+                    "query": "Pertanyaan",
+                    "topic": "Topik",
+                    "scope_filter": "Cakupan",
+                    "feedback": "Feedback",
+                    "is_out_of_scope": "Out-of-Scope",
+                }
+            )
+            followup_view["Feedback"] = followup_view["Feedback"].fillna("-")
+            followup_view["Out-of-Scope"] = followup_view["Out-of-Scope"].map({1: "Ya", 0: "Tidak"})
+            st.dataframe(followup_view, use_container_width=True, hide_index=True)
+
+        with st.expander("📋 Lihat Riwayat Seluruh Interaksi"):
+            all_view = df_logs[
+                ["created_at", "query", "topic", "latency_sec", "is_cache_hit", "feedback"]
+            ].rename(
+                columns={
+                    "created_at": "Waktu",
+                    "query": "Pertanyaan",
+                    "topic": "Topik",
+                    "latency_sec": "Latensi (dtk)",
+                    "is_cache_hit": "Cache Hit",
+                    "feedback": "Feedback",
+                }
+            )
+            all_view["Cache Hit"] = all_view["Cache Hit"].map({1: "Ya", 0: "Tidak"})
+            all_view["Feedback"] = all_view["Feedback"].fillna("-")
+            st.dataframe(all_view, use_container_width=True, hide_index=True)
+
+        excel_buffer = io.BytesIO()
+        df_logs.to_excel(
+            excel_buffer,
+            index=False,
+            sheet_name="interaction_logs",
+            engine="openpyxl",
+        )
+        excel_buffer.seek(0)
+        st.download_button(
+            label="📥 Unduh Laporan Excel (.xlsx)",
+            data=excel_buffer.getvalue(),
+            file_name="laporan_analitik_tisa.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            use_container_width=True,
+        )
+
+# Input pertanyaan pengguna (diletakkan di luar st.tabs agar kompatibel penuh dengan Streamlit)
 chat_prompt = st.chat_input("Tulis pertanyaan akademik Anda di sini...")
 prompt = chat_prompt or st.session_state.pending_prompt
 if st.session_state.pending_prompt:
@@ -924,37 +1059,57 @@ if prompt:
         wait_sec = round(COOLDOWN_SECONDS - (current_time - recent_ts[-1]), 1)
         msg_wait = f"Mohon tunggu {wait_sec} detik sebelum mengirim pertanyaan berikutnya."
         st.toast(f"⏳ {msg_wait}", icon="⏳")
-        st.warning(f"⏳ {msg_wait}")
+        with tab_chat:
+            st.warning(f"⏳ {msg_wait}")
     # Validasi 2: Maksimal 5 pesan per 60 detik
     elif len(recent_ts) >= MAX_MESSAGES_PER_MINUTE:
         wait_quota = round(60 - (current_time - recent_ts[0]), 1)
         msg_quota = f"Batas maksimal {MAX_MESSAGES_PER_MINUTE} pesan per menit tercapai. Tunggu {wait_quota} detik."
         st.toast(f"🚫 {msg_quota}", icon="🚫")
-        st.warning(f"🚫 {msg_quota}")
+        with tab_chat:
+            st.warning(f"🚫 {msg_quota}")
     else:
         st.session_state.request_timestamps.append(current_time)
         st.session_state.messages.append({"role": "user", "content": prompt, "meta": None})
 
-        with st.chat_message("user", avatar=USER_AVATAR):
-            st.markdown(prompt)
+        with tab_chat:
+            with st.chat_message("user", avatar=USER_AVATAR):
+                st.markdown(prompt)
 
-        with st.chat_message("assistant", avatar=AI_AVATAR):
-            with st.spinner("Menelusuri regulasi akademik..."):
-                result = engine.ask(
+            with st.chat_message("assistant", avatar=AI_AVATAR):
+                with st.spinner("Menelusuri regulasi akademik..."):
+                    result = engine.ask(
+                        query=prompt,
+                        top_k=top_k,
+                        scope_filter=scope_filter
+                    )
+
+                is_oos = (
+                    "tidak ditemukan dalam dokumen pedoman akademik" in result["answer"].lower()
+                    or "tidak ditemukan potongan regulasi yang relevan" in result["answer"].lower()
+                )
+                log_id = log_interaction(
                     query=prompt,
-                    top_k=top_k,
-                    scope_filter=scope_filter
+                    scope_filter=scope_filter,
+                    is_cache_hit=result.get("is_cache_hit", False),
+                    is_escalated=result.get("is_escalated", False),
+                    is_out_of_scope=is_oos,
+                    latency_sec=result["latency_sec"],
+                    input_tokens=result["input_tokens"],
+                    output_tokens=result["output_tokens"],
                 )
 
-            st.markdown(result["answer"])
-            meta_payload = {
-                "latency_sec": result["latency_sec"],
-                "input_tokens": result["input_tokens"],
-                "output_tokens": result["output_tokens"],
-                "is_cache_hit": result.get("is_cache_hit", False),
-                "sources": result["sources"]
-            }
-            render_message_meta(meta_payload)
+                st.markdown(result["answer"])
+                meta_payload = {
+                    "log_id": log_id,
+                    "feedback": None,
+                    "latency_sec": result["latency_sec"],
+                    "input_tokens": result["input_tokens"],
+                    "output_tokens": result["output_tokens"],
+                    "is_cache_hit": result.get("is_cache_hit", False),
+                    "sources": result["sources"]
+                }
+                render_message_meta(meta_payload, msg_idx=len(st.session_state.messages))
 
         st.session_state.messages.append({
             "role": "assistant",
