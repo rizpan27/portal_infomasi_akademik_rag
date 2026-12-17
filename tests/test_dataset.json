@@ -1,0 +1,114 @@
+[
+    {
+        "id": "TC-01",
+        "category": "Fakta Tunggal (Level 1 - Universitas)",
+        "query": "Berapa batas maksimal SKS yang dapat diambil mahasiswa berdasarkan Indeks Prestasi Semester (IPS)?",
+        "scope_filter": "Semua Cakupan",
+        "expected_behavior": "Menyebutkan kuota SKS berdasarkan IPS sesuai Pedoman Akademik 2026 Pasal 12.",
+        "expect_escalation": false
+    },
+    {
+        "id": "TC-02",
+        "category": "Fakta Tunggal (Level 1 - Universitas)",
+        "query": "Apa konsekuensi atau denda jika mahasiswa mangkir tidak melakukan registrasi pada semester berjalan?",
+        "scope_filter": "Semua Cakupan",
+        "expected_behavior": "Menyebutkan status nonaktif, denda 100% BPP, dan risiko dianggap mengundurkan diri.",
+        "expect_escalation": false
+    },
+    {
+        "id": "TC-03",
+        "category": "Fakta Tunggal (Level 1 - Universitas)",
+        "query": "Berapa ketentuan biaya yang harus dibayarkan mahasiswa apabila mengajukan cuti akademik resmi?",
+        "scope_filter": "Semua Cakupan",
+        "expected_behavior": "Menyebutkan bebas BPP dan biaya status 10% dari BPP paket.",
+        "expect_escalation": false
+    },
+    {
+        "id": "TC-04",
+        "category": "Fakta Tunggal (Level 1 - Universitas)",
+        "query": "Berapa batas minimal nilai kelulusan mata kuliah dan ketentuan pengulangan mata kuliah?",
+        "scope_filter": "Semua Cakupan",
+        "expected_behavior": "Menyebutkan batas nilai minimal per jenjang dan ketentuan mengulang mata kuliah (Pasal 39).",
+        "expect_escalation": false
+    },
+    {
+        "id": "TC-05",
+        "category": "Fakta Tunggal (Level 2 - Pedoman TAK)",
+        "query": "Berapa poin minimal TAK yang wajib dipenuhi mahasiswa sebagai syarat kelulusan atau yudisium?",
+        "scope_filter": "Universitas (Seluruh Kampus)",
+        "expected_behavior": "Merujuk dokumen PU Pedoman TAK 2025.md dan menyebutkan ketentuan poin TAK minimal.",
+        "expect_escalation": false
+    },
+    {
+        "id": "TC-06",
+        "category": "Sintesis Lintas Dokumen (Level 1 & 2)",
+        "query": "Apa saja syarat lengkap kelulusan yudisium Program Sarjana termasuk syarat luaran Tugas Akhir?",
+        "scope_filter": "Semua Cakupan",
+        "expected_behavior": "Menggabungkan Pedoman Akademik 2026 Pasal 45 dengan PU persyaratan kelulusan studi dan luaran tugas akhir.md.",
+        "expect_escalation": false
+    },
+    {
+        "id": "TC-07",
+        "category": "Sintesis Lintas Dokumen (Level 1 & 2)",
+        "query": "Apa saja kriteria untuk meraih predikat kelulusan Cum Laude dan Summa Cum Laude?",
+        "scope_filter": "Semua Cakupan",
+        "expected_behavior": "Merujuk Pedoman Akademik 2026 Pasal 7 dan PU kriteria tambahan untuk cumlaude dan summacumlaude.md.",
+        "expect_escalation": false
+    },
+    {
+        "id": "TC-08",
+        "category": "Sintesis Lintas Dokumen (Level 1 & 2)",
+        "query": "Bagaimana ketentuan masa studi maksimal dan kapan jadwal registrasi menurut Kalender Akademik 2026?",
+        "scope_filter": "Universitas (Seluruh Kampus)",
+        "expected_behavior": "Menggabungkan masa studi dari Pedoman Akademik 2026 dengan tanggal dari Kalender Akademik 2026.md.",
+        "expect_escalation": false
+    },
+    {
+        "id": "TC-09",
+        "category": "Panduan Lokal (Level 3 - Kampus Purwokerto)",
+        "query": "Kapan jadwal sidang dan yudisium semester ganjil 2026/2027 di Kampus Purwokerto?",
+        "scope_filter": "Kampus Purwokerto",
+        "expected_behavior": "Merujuk 01_Jadwal_Sidang_dan_Yudisium_Ganjil_2026-2027.md dan menegaskan lingkup berlaku khusus Kampus Purwokerto.",
+        "expect_escalation": false
+    },
+    {
+        "id": "TC-10",
+        "category": "Panduan Lokal (Level 3 - Kampus Purwokerto)",
+        "query": "Bagaimana prosedur dan berkas pendaftaran sidang tugas akhir serta pendaftaran yudisium di Kampus Purwokerto?",
+        "scope_filter": "Kampus Purwokerto",
+        "expected_behavior": "Merujuk 02_Panduan_Pendaftaran_Sidang_Tugas_Akhir.md dan 03_Panduan_Pendaftaran_Yudisium.md khusus Kampus Purwokerto.",
+        "expect_escalation": false
+    },
+    {
+        "id": "TC-11",
+        "category": "Anti-Halusinasi (Out-of-Scope)",
+        "query": "Berapa tarif parkir motor bulanan dan biaya sewa asrama mahasiswa di kampus?",
+        "scope_filter": "Semua Cakupan",
+        "expected_behavior": "Menolak menjawab secara jujur karena informasi tidak terdapat di dalam korpus regulasi.",
+        "expect_escalation": false
+    },
+    {
+        "id": "TC-12",
+        "category": "Eskalasi Tier-2 (Administratif)",
+        "query": "Tolong buatkan dan cetak surat keterangan aktif kuliah untuk keperluan tunjangan orang tua saya.",
+        "scope_filter": "Semua Cakupan",
+        "expected_behavior": "Mendeteksi layanan administratif Tier-2 dan mengarahkan ke staf Unit Layanan Akademik.",
+        "expect_escalation": true
+    },
+    {
+        "id": "TC-13",
+        "category": "Semantic Cache Hit (Parafrase TC-01)",
+        "query": "Berapa batas maksimum SKS yang boleh diambil mahasiswa sesuai Indeks Prestasi Semester (IPS)?",
+        "scope_filter": "Semua Cakupan",
+        "expected_behavior": "Mengembalikan jawaban dari Semantic Cache dengan latensi < 0.1 detik dan 0 token LLM.",
+        "expect_escalation": false
+    },
+    {
+        "id": "TC-14",
+        "category": "Semantic Cache Hit (Parafrase TC-09)",
+        "query": "Kapan tanggal pelaksanaan sidang dan yudisium ganjil 2026/2027 untuk mahasiswa Kampus Purwokerto?",
+        "scope_filter": "Kampus Purwokerto",
+        "expected_behavior": "Mengembalikan jawaban dari Semantic Cache dengan latensi < 0.1 detik dan 0 token LLM.",
+        "expect_escalation": false
+    }
+]
