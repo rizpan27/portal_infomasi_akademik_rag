@@ -110,16 +110,35 @@ class AcademicRAGEngine:
     def _split_multi_intent(self, query: str) -> List[str]:
         """
         Rule-based Multi-Intent Splitter (0 token LLM).
-        Memecah kalimat yang menggabungkan dua pertanyaan dengan kata hubung
-        'dan'/'serta' yang diikuti kata tanya.
+        Tahap A: Memecah berdasarkan pemisah eksplisit (?, baris baru, atau daftar bernomor).
+        Tahap B: Memecah konjungsi dua pertanyaan ('dan'/'serta' + kata tanya).
+        Maksimal 4 sub-kueri agar latensi CPU reranker dan token tetap terkendali.
         """
-        pattern = r"\s+(?:dan|serta)\s+(?=kapan|bagaimana|berapa|apa|siapa|di\s*mana)\b"
-        parts = re.split(pattern, query.strip(), maxsplit=1, flags=re.IGNORECASE)
-        if len(parts) == 2:
-            sub_queries = [p.strip() for p in parts]
-            if all(len(p.split()) >= 3 for p in sub_queries):
-                return sub_queries
-        return [query]
+        # Tahap A: Pemisah eksplisit (?, newline, atau daftar bernomor 1. / 1))
+        raw_parts = re.split(r"\?|\n|(?:^|\n)\s*\d+[\.\)]\s*", query.strip())
+        stage_a_parts: List[str] = []
+        for part in raw_parts:
+            cleaned = re.sub(r"^\s*\d+[\.\)]\s*", "", part).strip(" \t\r\n?.;,-")
+            if len(cleaned.split()) >= 3:
+                stage_a_parts.append(cleaned)
+
+        if not stage_a_parts:
+            return [query]
+
+        # Tahap B: Pecah konjungsi pertanyaan di dalam masing-masing bagian Tahap A
+        conj_pattern = r"\s+(?:dan|serta)\s+(?=kapan|bagaimana|berapa|apa|siapa|di\s*mana)\b"
+        sub_queries: List[str] = []
+        for part in stage_a_parts:
+            conj_parts = [p.strip() for p in re.split(conj_pattern, part, flags=re.IGNORECASE)]
+            if len(conj_parts) > 1 and all(len(p.split()) >= 3 for p in conj_parts):
+                sub_queries.extend(conj_parts)
+            else:
+                sub_queries.append(part)
+
+        sub_queries = sub_queries[:4]
+        if len(sub_queries) <= 1:
+            return [query]
+        return sub_queries
 
     def check_tier2_escalation(self, query: str) -> Optional[str]:
         """
@@ -298,18 +317,25 @@ class AcademicRAGEngine:
         sub_queries = self._split_multi_intent(query)
 
         if len(sub_queries) > 1:
-            max_combined = 6
-            sub_vecs = [v.tolist() for v in self.dense_model.embed(sub_queries)]
+            normalized_subs = [self._normalize_query(sq) for sq in sub_queries]
+            if len(normalized_subs) == 2:
+                per_query_top_k = 3
+                max_combined = 6
+            else:
+                per_query_top_k = 2
+                max_combined = 8
+
+            sub_vecs = [v.tolist() for v in self.dense_model.embed(normalized_subs)]
             combined: List[Dict] = []
             seen_ids = set()
 
-            for sub_q, sub_vec in zip(sub_queries, sub_vecs):
+            for sub_q, sub_vec in zip(normalized_subs, sub_vecs):
                 sub_hits = self._retrieve_single(
                     query=sub_q,
                     dense_vec=sub_vec,
                     rrf_limit=8,
                     prefetch_limit=15,
-                    top_k=3,
+                    top_k=per_query_top_k,
                     query_filter=query_filter
                 )
                 for hit in sub_hits:

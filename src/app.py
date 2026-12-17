@@ -1044,7 +1044,9 @@ with tab_analytics:
         )
 
 # Input pertanyaan pengguna (diletakkan di luar st.tabs agar kompatibel penuh dengan Streamlit)
-chat_prompt = st.chat_input("Tulis pertanyaan akademik Anda di sini...")
+chat_prompt = st.chat_input(
+    "Tulis pertanyaan akademik Anda (maks. 1–2 pertanyaan per pesan untuk hasil paling akurat)..."
+)
 prompt = chat_prompt or st.session_state.pending_prompt
 if st.session_state.pending_prompt:
     st.session_state.pending_prompt = None
