@@ -12,9 +12,9 @@ DATASET_PATH = ROOT_DIR / "tests" / "test_dataset.json"
 REPORT_PATH = ROOT_DIR / "tests" / "evaluation_report.json"
 
 # Tarif referensi API LLM ringan (USD per 1 juta token) untuk simulasi FinOps
-PRICE_PER_1M_INPUT_USD = 0.075
-PRICE_PER_1M_OUTPUT_USD = 0.30
-USD_TO_IDR = 16000
+PRICE_PER_1M_INPUT_USD = 0.30
+PRICE_PER_1M_OUTPUT_USD = 2.50
+USD_TO_IDR = 18000
 
 
 def main():
