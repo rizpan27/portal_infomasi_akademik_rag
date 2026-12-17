@@ -61,19 +61,50 @@ class AcademicRAGEngine:
 
     def _normalize_query(self, query: str) -> str:
         """
-        Memperkaya sinonim umum mahasiswa agar selaras dengan istilah baku regulasi
-        (mengatasi Lexical-Semantic Gap seperti 'tarif' vs 'biaya/BPP').
+        Memperkaya sinonim umum mahasiswa agar selaras dengan istilah baku Pedoman Akademik
+        (mengatasi vocabulary mismatch dengan 0 token LLM, tanpa duplikasi kata).
         """
-        synonyms = {
-            r"\btarif\b": "tarif biaya BPP",
-            r"\bdo\b": "drop out pemberhentian studi mengundurkan diri",
-            r"\bta\b": "tugas akhir",
-            r"\bktm\b": "kartu tanda mahasiswa",
-            r"\bprs\b": "perubahan rencana studi PRS",
-        }
         expanded = query
-        for pattern, replacement in synonyms.items():
-            expanded = re.sub(pattern, replacement, expanded, flags=re.IGNORECASE)
+
+        # 1. Penggantian in-place agar frasa tetap natural untuk BM25 & Cross-Encoder Reranker
+        if re.search(r"\btarif\b", expanded, flags=re.IGNORECASE) and not re.search(r"\bbiaya\b", expanded, flags=re.IGNORECASE):
+            expanded = re.sub(r"\btarif\b", lambda m: f"{m.group(0)} biaya", expanded, flags=re.IGNORECASE)
+        elif re.search(r"\bbiaya\b", expanded, flags=re.IGNORECASE) and not re.search(r"\btarif\b", expanded, flags=re.IGNORECASE):
+            expanded = re.sub(r"\bbiaya\b", lambda m: f"{m.group(0)} tarif", expanded, flags=re.IGNORECASE)
+
+        if re.search(r"\b(?:ongkos|bayaran)\b", expanded, flags=re.IGNORECASE) and not re.search(r"\bbiaya\b", expanded, flags=re.IGNORECASE):
+            expanded = re.sub(r"\b(?:ongkos|bayaran)\b", lambda m: f"{m.group(0)} biaya", expanded, flags=re.IGNORECASE)
+
+        if re.search(r"\bsidang\s+ta\b", expanded, flags=re.IGNORECASE):
+            if not re.search(r"\btugas\s+akhir\b", expanded, flags=re.IGNORECASE):
+                expanded = re.sub(r"\bsidang\s+ta\b", "sidang tugas akhir", expanded, flags=re.IGNORECASE)
+        elif re.search(r"\bta\b", expanded, flags=re.IGNORECASE) and not re.search(r"\btugas\s+akhir\b", expanded, flags=re.IGNORECASE):
+            expanded = re.sub(r"\bta\b", "tugas akhir", expanded, flags=re.IGNORECASE)
+
+        # 2. Ekspansi konsep akademik (hanya tambahkan kata yang belum ada di kueri)
+        concept_synonyms = [
+            (r"\b(?:do|drop\s*out|keluar)\b", ["mengundurkan", "diri", "pemutusan", "studi"]),
+            (r"\b(?:sks\s+maksimal|maksimum\s+sks|kuota\s+sks)\b", ["beban", "belajar", "maksimum"]),
+            (r"\b(?:mangkir|tidak\s+daftar)\b", ["nonaktif", "registrasi"]),
+            (r"\b(?:nilai\s+minimal|batas\s+lulus)\b", ["nilai", "huruf", "terendah", "lulus"]),
+            (r"\b(?:toefl|skor\s+bahasa)\b", ["eprt", "kecakapan", "bahasa", "asing"]),
+            (r"\bktm\b", ["kartu", "tanda", "mahasiswa"]),
+            (r"\bprs\b", ["perubahan", "rencana", "studi"]),
+        ]
+
+        lowered = expanded.lower()
+        extra_tokens: List[str] = []
+        seen_extra = set()
+        for pattern, terms in concept_synonyms:
+            if re.search(pattern, expanded, flags=re.IGNORECASE):
+                for term in terms:
+                    if not re.search(rf"\b{re.escape(term)}\b", lowered) and term not in seen_extra:
+                        extra_tokens.append(term)
+                        seen_extra.add(term)
+
+        if extra_tokens:
+            expanded = f"{expanded} {' '.join(extra_tokens)}"
+
         return expanded
 
     def _split_multi_intent(self, query: str) -> List[str]:
@@ -310,10 +341,11 @@ class AcademicRAGEngine:
         Hybrid Reranking, dan Hierarchy-Aware Guardrails.
         """
         start_time = time.perf_counter()
+        raw_query = query
         active_scope = scope_filter or "Semua Cakupan"
 
         # 1. Cek Eskalasi Layanan Administratif Tier-2 (menggunakan kueri asli)
-        escalation_msg = self.check_tier2_escalation(query)
+        escalation_msg = self.check_tier2_escalation(raw_query)
         if escalation_msg:
             latency = round(time.perf_counter() - start_time, 3)
             return {
@@ -327,10 +359,10 @@ class AcademicRAGEngine:
             }
 
         # 2. Normalisasi/Ekspansi sinonim kueri untuk pencarian & cache
-        normalized_query = self._normalize_query(query)
+        search_query = self._normalize_query(raw_query)
 
         # 3. Hitung Dense Embedding dari kueri yang sudah dinormalisasi & cek Semantic Cache
-        query_vec = list(self.dense_model.embed([normalized_query]))[0].tolist()
+        query_vec = list(self.dense_model.embed([search_query]))[0].tolist()
         cached_hit = self._search_semantic_cache(query_vec, active_scope)
         if cached_hit:
             latency = round(time.perf_counter() - start_time, 3)
@@ -346,7 +378,7 @@ class AcademicRAGEngine:
 
         # 4. Cache Miss -> Lakukan Hybrid Retrieval + Cross-Encoder Reranking
         chunks = self.retrieve(
-            query=normalized_query,
+            query=search_query,
             dense_vec=query_vec,
             top_k=top_k,
             scope_filter=active_scope
