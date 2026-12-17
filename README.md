@@ -43,9 +43,6 @@ cd portal_infomasi_akademik_rag
    GEMINI_API_KEY=masukkan_api_key_gemini_anda_disini
    QDRANT_URL=http://localhost:6333
    ```
-
-> **Catatan:** Jangan mengunggah file `.env` yang berisi API key asli ke repositori publik.
-
 ---
 
 ## 4. Menjalankan Qdrant Vector Database (Docker)
@@ -122,7 +119,7 @@ Secara otomatis browser akan membuka aplikasi di:
 
 Jika browser tidak terbuka otomatis, salin dan buka tautan tersebut secara manual.
 
-*(Catatan: Setiap kali Anda mengubah kode di `src/rag_engine.py`, hentikan server dengan `Ctrl + C` lalu jalankan ulang `streamlit run src/app.py` agar cache `@st.cache_resource` memuat ulang instance engine terbaru).*
+*(Catatan: Setiap kali mengubah kode di `src/rag_engine.py`, hentikan server dengan `Ctrl + C` lalu jalankan ulang `streamlit run src/app.py` agar cache `@st.cache_resource` memuat ulang instance engine terbaru).*
 
 ---
 
