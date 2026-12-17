@@ -76,6 +76,20 @@ class AcademicRAGEngine:
             expanded = re.sub(pattern, replacement, expanded, flags=re.IGNORECASE)
         return expanded
 
+    def _split_multi_intent(self, query: str) -> List[str]:
+        """
+        Rule-based Multi-Intent Splitter (0 token LLM).
+        Memecah kalimat yang menggabungkan dua pertanyaan dengan kata hubung
+        'dan'/'serta' yang diikuti kata tanya.
+        """
+        pattern = r"\s+(?:dan|serta)\s+(?=kapan|bagaimana|berapa|apa|siapa|di\s*mana)\b"
+        parts = re.split(pattern, query.strip(), maxsplit=1, flags=re.IGNORECASE)
+        if len(parts) == 2:
+            sub_queries = [p.strip() for p in parts]
+            if all(len(p.split()) >= 3 for p in sub_queries):
+                return sub_queries
+        return [query]
+
     def check_tier2_escalation(self, query: str) -> Optional[str]:
         """
         Router Tier-2: Mendeteksi permintaan eksekusi layanan administratif personal
@@ -162,54 +176,41 @@ class AcademicRAGEngine:
         except Exception:
             pass
 
-    def retrieve(
+    def _retrieve_single(
         self,
         query: str,
         dense_vec: List[float],
-        top_k: int = 5,
-        scope_filter: str = "Semua Cakupan"
+        rrf_limit: int,
+        prefetch_limit: int,
+        top_k: int,
+        query_filter: Optional[models.Filter]
     ) -> List[Dict]:
-        """
-        Hybrid Search (Dense + Sparse BM25 via RRF) disertai Metadata Scope Filtering
-        dan Cross-Encoder Reranking untuk meningkatkan recall & presisi.
-        """
+        """Menjalankan Hybrid Search (RRF) dan Cross-Encoder Reranking untuk satu kueri."""
         sparse_raw = list(self.sparse_model.embed([query]))[0]
         sparse_vec = models.SparseVector(
             indices=sparse_raw.indices.tolist(),
             values=sparse_raw.values.tolist()
         )
 
-        # Terapkan filter wilayah berlaku jika dipilih pengguna
-        query_filter = None
-        if scope_filter and scope_filter != "Semua Cakupan":
-            query_filter = models.Filter(
-                must=[
-                    models.FieldCondition(
-                        key="campus_scope",
-                        match=models.MatchValue(value=scope_filter)
-                    )
-                ]
-            )
-
-        # 1. Tahap Candidate Retrieval (Ambil 25 kandidat teratas dari Hybrid Search agar recall lebih tinggi)
+        # 1. Tahap Candidate Retrieval (Hybrid Search RRF)
         results = self.qdrant.query_points(
             collection_name=COLLECTION_NAME,
             prefetch=[
                 models.Prefetch(
                     query=dense_vec,
                     using="dense",
-                    limit=30,
+                    limit=prefetch_limit,
                     filter=query_filter
                 ),
                 models.Prefetch(
                     query=sparse_vec,
                     using="sparse",
-                    limit=30,
+                    limit=prefetch_limit,
                     filter=query_filter
                 ),
             ],
             query=models.FusionQuery(fusion=models.Fusion.RRF),
-            limit=25,
+            limit=rrf_limit,
             with_payload=True
         )
 
@@ -233,13 +234,70 @@ class AcademicRAGEngine:
             })
             candidate_texts.append(txt)
 
-        # 2. Tahap Cross-Encoder Reranking (Urutkan ulang berdasarkan relevansi mendalam)
+        # 2. Tahap Cross-Encoder Reranking
         rerank_scores = list(self.reranker.rerank(query, candidate_texts))
         for idx, score in enumerate(rerank_scores):
             candidates[idx]["score"] = round(float(score), 4)
 
         candidates.sort(key=lambda x: x["score"], reverse=True)
         return candidates[:top_k]
+
+    def retrieve(
+        self,
+        query: str,
+        dense_vec: List[float],
+        top_k: int = 5,
+        scope_filter: str = "Semua Cakupan"
+    ) -> List[Dict]:
+        """
+        Hybrid Search (Dense + Sparse BM25 via RRF) disertai Metadata Scope Filtering,
+        Multi-Intent Splitting, dan Cross-Encoder Reranking.
+        """
+        query_filter = None
+        if scope_filter and scope_filter != "Semua Cakupan":
+            query_filter = models.Filter(
+                must=[
+                    models.FieldCondition(
+                        key="campus_scope",
+                        match=models.MatchValue(value=scope_filter)
+                    )
+                ]
+            )
+
+        sub_queries = self._split_multi_intent(query)
+
+        if len(sub_queries) > 1:
+            max_combined = 6
+            sub_vecs = [v.tolist() for v in self.dense_model.embed(sub_queries)]
+            combined: List[Dict] = []
+            seen_ids = set()
+
+            for sub_q, sub_vec in zip(sub_queries, sub_vecs):
+                sub_hits = self._retrieve_single(
+                    query=sub_q,
+                    dense_vec=sub_vec,
+                    rrf_limit=8,
+                    prefetch_limit=15,
+                    top_k=3,
+                    query_filter=query_filter
+                )
+                for hit in sub_hits:
+                    if hit["id"] not in seen_ids:
+                        seen_ids.add(hit["id"])
+                        combined.append(hit)
+                        if len(combined) >= max_combined:
+                            return combined
+
+            return combined
+
+        return self._retrieve_single(
+            query=query,
+            dense_vec=dense_vec,
+            rrf_limit=12,
+            prefetch_limit=15,
+            top_k=top_k,
+            query_filter=query_filter
+        )
 
     def ask(
         self,
